@@ -1,0 +1,98 @@
+{
+  "version": 2,
+  "rootFolder": "src",
+  "apiType": "Rest",
+  "entities": [
+    {
+      "name": "Author",
+      "fields": [
+        {
+          "name": "name",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "age",
+          "type": "integer",
+          "nullable": true
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "nullable": false,
+          "default": true
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "active"
+          ],
+          "unique": false
+        }
+      ],
+      "uniques": [],
+      "created_at": true,
+      "updated_at": true
+    },
+    {
+      "name": "Book",
+      "created_at": true,
+      "updated_at": true,
+      "fields": [
+        {
+          "name": "title",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "slug",
+          "type": "varchar",
+          "nullable": false,
+          "isIndex": true,
+          "isUnique": true
+        },
+        {
+          "name": "status",
+          "type": "enum",
+          "nullable": false,
+          "default": "draft",
+          "values": [
+            "draft",
+            "published",
+            "archived"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "slug"
+          ],
+          "unique": true
+        },
+        {
+          "fields": [
+            "status"
+          ],
+          "unique": false
+        }
+      ],
+      "uniques": [
+        {
+          "fields": [
+            "slug"
+          ],
+          "name": "unique_book_slug"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Book",
+      "to": "Author",
+      "type": "ManyToOne"
+    }
+  ]
+}
