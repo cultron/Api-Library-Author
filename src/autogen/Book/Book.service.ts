@@ -8,11 +8,11 @@
 import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { TypeOrmCrudService } from "@apso/crud-typeorm";
-import { QueryOptions, CrudRequest } from '@apso/crud';
-import { ParsedRequestParams } from '@apso/crud-request';
-import { Repository, DeepPartial } from 'typeorm';
+import { QueryOptions, CrudRequest } from "@apso/crud";
+import { ParsedRequestParams } from "@apso/crud-request";
+import { Repository, DeepPartial } from "typeorm";
 
-import {Book} from './Book.entity'
+import { Book } from "./Book.entity";
 
 @Injectable()
 export class BookService extends TypeOrmCrudService<Book> {
@@ -24,7 +24,7 @@ export class BookService extends TypeOrmCrudService<Book> {
    * Solves https://github.com/nestjsx/crud/issues/777
    */
   getSelect(query: ParsedRequestParams, options: QueryOptions) {
-    return [...new Set(super.getSelect(query, options))]
+    return [...new Set(super.getSelect(query, options))];
   }
 
   /**
@@ -32,14 +32,14 @@ export class BookService extends TypeOrmCrudService<Book> {
    * This properly fetches the existing entity, merges with the DTO, then saves.
    */
   async updateOne(req: CrudRequest, dto: DeepPartial<Book>): Promise<Book> {
-    const id = req.parsed.paramsFilter?.find(f => f.field === 'id')?.value;
+    const id = req.parsed.paramsFilter?.find((f) => f.field === "id")?.value;
     if (!id) {
-      throw new NotFoundException('Book ID not provided');
+      throw new NotFoundException("Book ID not provided");
     }
 
     const existing = await this.repo.findOne({ where: { id } as any });
     if (!existing) {
-      throw new NotFoundException('Book not found');
+      throw new NotFoundException("Book not found");
     }
 
     // Merge existing entity with DTO and save
@@ -52,14 +52,14 @@ export class BookService extends TypeOrmCrudService<Book> {
    * This properly fetches the existing entity, replaces it with the DTO, then saves.
    */
   async replaceOne(req: CrudRequest, dto: DeepPartial<Book>): Promise<Book> {
-    const id = req.parsed.paramsFilter?.find(f => f.field === 'id')?.value;
+    const id = req.parsed.paramsFilter?.find((f) => f.field === "id")?.value;
     if (!id) {
-      throw new NotFoundException('Book ID not provided');
+      throw new NotFoundException("Book ID not provided");
     }
 
     const existing = await this.repo.findOne({ where: { id } as any });
     if (!existing) {
-      throw new NotFoundException('Book not found');
+      throw new NotFoundException("Book not found");
     }
 
     // Replace with DTO (keeping the ID) and save
@@ -67,4 +67,3 @@ export class BookService extends TypeOrmCrudService<Book> {
     return this.repo.save(replaced);
   }
 }
-  

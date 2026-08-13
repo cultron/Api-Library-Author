@@ -7,17 +7,18 @@
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 
 import {
-    Column,
-    Entity,
-    CreateDateColumn,
-    UpdateDateColumn,
-    PrimaryGeneratedColumn,
-    Generated,
-    JoinColumn,
-    JoinTable,
-    Index,
-    Unique,
-    PrimaryColumn
+  Column,
+  Entity,
+  OneToMany,
+  CreateDateColumn,
+  UpdateDateColumn,
+  PrimaryGeneratedColumn,
+  Generated,
+  JoinColumn,
+  JoinTable,
+  Index,
+  Unique,
+  PrimaryColumn,
 } from "typeorm";
 import {
   IsOptional,
@@ -27,45 +28,45 @@ import {
   IsEmail,
   IsBoolean,
   ValidateNested,
-} from 'class-validator';
-import { Type } from 'class-transformer';
-import { CrudValidationGroups } from '@apso/crud';
+} from "class-validator";
+import { Type } from "class-transformer";
+import { CrudValidationGroups } from "@apso/crud";
+import { Book } from "../Book/Book.entity";
 
 const { CREATE, UPDATE } = CrudValidationGroups;
 
-@Entity('author')
+@Entity("author")
 @Index(["active"])
 export class Author {
-    // Fields
-        @PrimaryGeneratedColumn()
-    id!: number;
-    
-    @CreateDateColumn()
-    created_at: Date;
+  // Fields
+  @PrimaryGeneratedColumn()
+  id!: number;
 
-    @UpdateDateColumn()
-    updated_at: Date;
+  @CreateDateColumn()
+  created_at: Date;
 
+  @UpdateDateColumn()
+  updated_at: Date;
 
+  @IsOptional({ groups: [UPDATE] })
+  @IsNotEmpty({ groups: [CREATE] })
+  @Column({ type: "varchar", length: 255, nullable: false })
+  name: string;
 
-@IsOptional({ groups: [UPDATE] })
-@IsNotEmpty({ groups: [CREATE] })
-@Column({ type: "varchar", length: 255, nullable: false  })
+  @Column({ type: "int", nullable: true })
+  age: number;
 
-name: string; 
+  @IsOptional({ groups: [CREATE, UPDATE] })
+  @IsBoolean({ always: true })
 
+  @Column({ type: "boolean", nullable: false, default: true })
+  active!: boolean;
 
-@Column({ "type": "int", nullable: true })
+  // Associations
 
-age: number;
-
-
-@IsOptional({ groups: [CREATE, UPDATE] })
-@IsBoolean({ always: true })
-
-@Column({ type: 'boolean', nullable: false, default: true })
-
-active!: boolean;
-
-// Associations    
+  @OneToMany(
+    () => Book,
+    (book) => book.author,
+  )
+  books: Book[];
 }

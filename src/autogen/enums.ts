@@ -6,7 +6,7 @@
  */
 
 export enum BookStatusEnum {
-  draft = 'draft',
-  published = 'published',
-  archived = 'archived',
+  draft = "draft",
+  published = "published",
+  archived = "archived",
 }

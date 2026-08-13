@@ -6,110 +6,102 @@
  */
 
 import { Controller, Body } from "@nestjs/common";
-import { Crud, CrudController, Override, ParsedRequest, CrudRequest, ParsedBody, CreateManyDto } from '@apso/crud';
-import { ApiTags, ApiResponse, ApiOperation, ApiBody } from '@nestjs/swagger';
-import {Author, AuthorCreate, AuthorUpdate} from './dtos/Author.dto'
-import {AuthorService} from './Author.service';
-  
+import {
+  Crud,
+  CrudController,
+  Override,
+  ParsedRequest,
+  CrudRequest,
+  ParsedBody,
+  CreateManyDto,
+} from "@apso/crud";
+import { ApiTags, ApiResponse, ApiOperation, ApiBody } from "@nestjs/swagger";
+import { Author, AuthorCreate, AuthorUpdate } from "./dtos/Author.dto";
+import { AuthorService } from "./Author.service";
+
 @Crud({
-    model: {
-        type: Author    },
-    dto: {
-        create: AuthorCreate,
-        update: AuthorUpdate,
-        replace: AuthorUpdate,
+  model: {
+    type: Author,
+  },
+  dto: {
+    create: AuthorCreate,
+    update: AuthorUpdate,
+    replace: AuthorUpdate,
+  },
+  validation: false,
+  params: {
+    id: {
+      field: "id",
+      type: "string",
+      primary: true,
     },
-    validation: false,
-    params: {
-        id: {
-            field: 'id',
-            type: 'string',
-            primary: true,
-        },
+  },
+  query: {
+    /**
+     * commenting out limit and pagination because of an issue with Crud lib: https://github.com/nestjsx/crud/issues/777
+     */
+    // TODO: make limit env driven?
+    limit: 5,
+    alwaysPaginate: true,
+    join: {
+      books: { eager: false },
     },
-    query: {
-        /**
-        * commenting out limit and pagination because of an issue with Crud lib: https://github.com/nestjsx/crud/issues/777
-        */
-        // TODO: make limit env driven?
-        limit: 5,
-        alwaysPaginate: true,
-             }
+  },
 })
 
-@Controller('Authors')
-@ApiTags('Authors')
-export class AuthorController implements CrudController<Author>{
-    constructor(public service: AuthorService) {}
+@Controller("Authors")
+@ApiTags("Authors")
+export class AuthorController implements CrudController<Author> {
+  constructor(public service: AuthorService) {}
 
-        
-    get base(): CrudController<Author> {
-        return this;
-    }
+  get base(): CrudController<Author> {
+    return this;
+  }
 
-    @Override('getManyBase')
-    @ApiOperation({ summary: 'Retrieve multiple Authors' })
-    getMany(
-        @ParsedRequest() req: CrudRequest,
-    ) {
-        return this.base.getManyBase(req);
-    }
+  @Override("getManyBase")
+  @ApiOperation({ summary: "Retrieve multiple Authors" })
+  getMany(@ParsedRequest() req: CrudRequest) {
+    return this.base.getManyBase(req);
+  }
 
-    @Override('getOneBase')
-    @ApiOperation({ summary: 'Retrieve a single Author' })
-    get(
-        @ParsedRequest() req: CrudRequest,
-    ) {
-        return this.base.getOneBase(req);
-    }
+  @Override("getOneBase")
+  @ApiOperation({ summary: "Retrieve a single Author" })
+  get(@ParsedRequest() req: CrudRequest) {
+    return this.base.getOneBase(req);
+  }
 
-    @Override('createOneBase')
-    @ApiOperation({ summary: 'Create a single Author' })
-        @ApiBody({
-        type: AuthorCreate ,
-        description: "The Description for the Post Body. Please look into the DTO. You will see the @ApiOptionalProperty used to define the Schema.",
-        
-    })
-    create(
-        @ParsedRequest() req: CrudRequest,
-        @Body() dto: AuthorCreate,
-    ) {
-        return this.base.createOneBase(req, dto as unknown as Author);
-    }
+  @Override("createOneBase")
+  @ApiOperation({ summary: "Create a single Author" })
+  @ApiBody({
+    type: AuthorCreate,
+    description:
+      "The Description for the Post Body. Please look into the DTO. You will see the @ApiOptionalProperty used to define the Schema.",
+  })
+  create(@ParsedRequest() req: CrudRequest, @Body() dto: AuthorCreate) {
+    return this.base.createOneBase(req, dto as unknown as Author);
+  }
 
-    @Override('createManyBase')
-    @ApiOperation({ summary: 'Create multipleAuthors' })
-    createMany(
-        @ParsedRequest() req: CrudRequest,
-        @Body() dto: CreateManyDto<AuthorCreate>
-    ) {
-        return this.base.createManyBase(req, dto as unknown as CreateManyDto<Author>);
-    }
+  @Override("createManyBase")
+  @ApiOperation({ summary: "Create multipleAuthors" })
+  createMany(@ParsedRequest() req: CrudRequest, @Body() dto: CreateManyDto<AuthorCreate>) {
+    return this.base.createManyBase(req, dto as unknown as CreateManyDto<Author>);
+  }
 
-    @Override('updateOneBase')
-    @ApiOperation({ summary: 'Update a single Author' })
-    update(
-        @ParsedRequest() req: CrudRequest,
-        @Body() dto: AuthorUpdate,
-    ) {
-        return this.base.updateOneBase(req, dto as unknown as Author);
-    }
+  @Override("updateOneBase")
+  @ApiOperation({ summary: "Update a single Author" })
+  update(@ParsedRequest() req: CrudRequest, @Body() dto: AuthorUpdate) {
+    return this.base.updateOneBase(req, dto as unknown as Author);
+  }
 
-    @Override('replaceOneBase')
-    @ApiOperation({ summary: 'Replace a single Author' })
-    replace(
-        @ParsedRequest() req: CrudRequest,
-        @Body() dto: AuthorUpdate,
-    ) {
-        return this.base.replaceOneBase(req, dto as unknown as Author);
-    }
+  @Override("replaceOneBase")
+  @ApiOperation({ summary: "Replace a single Author" })
+  replace(@ParsedRequest() req: CrudRequest, @Body() dto: AuthorUpdate) {
+    return this.base.replaceOneBase(req, dto as unknown as Author);
+  }
 
-    @Override('deleteOneBase')
-    @ApiOperation({ summary: 'Delete a single Author' })
-    delete(
-        @ParsedRequest() req: CrudRequest,
-    ) {
-        return this.base.deleteOneBase(req);
-    }
+  @Override("deleteOneBase")
+  @ApiOperation({ summary: "Delete a single Author" })
+  delete(@ParsedRequest() req: CrudRequest) {
+    return this.base.deleteOneBase(req);
+  }
 }
-  

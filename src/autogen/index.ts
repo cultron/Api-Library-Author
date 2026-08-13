@@ -5,10 +5,7 @@
  * changes will be overwritten on the next scaffold.
  */
 
-import {AuthorModule} from './Author/Author.module'
-import {BookModule} from './Book/Book.module'
+import { AuthorModule } from "./Author/Author.module";
+import { BookModule } from "./Book/Book.module";
 
-export default [
-AuthorModule,
-BookModule,
-]
+export default [AuthorModule, BookModule];

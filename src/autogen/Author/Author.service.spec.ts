@@ -5,12 +5,12 @@
  * changes will be overwritten on the next scaffold.
  */
 
-import { Test, TestingModule } from '@nestjs/testing';
-import { getRepositoryToken } from '@nestjs/typeorm';
-import { AuthorService } from './Author.service';
-import { Author } from './Author.entity';
+import { Test, TestingModule } from "@nestjs/testing";
+import { getRepositoryToken } from "@nestjs/typeorm";
+import { AuthorService } from "./Author.service";
+import { Author } from "./Author.entity";
 
-describe('AuthorService', () => {
+describe("AuthorService", () => {
   let service: AuthorService;
   let mockRepository: any;
 
@@ -43,7 +43,7 @@ describe('AuthorService', () => {
       find: jest.fn().mockResolvedValue([]),
       findOne: jest.fn().mockResolvedValue(null),
       findOneBy: jest.fn().mockResolvedValue(null),
-      save: jest.fn().mockImplementation((entity) => Promise.resolve({ id: 'mock-id', ...entity })),
+      save: jest.fn().mockImplementation((entity) => Promise.resolve({ id: "mock-id", ...entity })),
       create: jest.fn().mockImplementation((dto) => dto),
       update: jest.fn().mockResolvedValue({ affected: 1 }),
       delete: jest.fn().mockResolvedValue({ affected: 1 }),
@@ -54,16 +54,16 @@ describe('AuthorService', () => {
       metadata: {
         columns: [],
         relations: [],
-        primaryColumns: [{ propertyName: 'id' }],
-        connection: { options: { type: 'postgres' } },
+        primaryColumns: [{ propertyName: "id" }],
+        connection: { options: { type: "postgres" } },
       },
       manager: {
         connection: {
-          options: { type: 'postgres' },
+          options: { type: "postgres" },
           getMetadata: jest.fn().mockReturnValue({
             columns: [],
             relations: [],
-            primaryColumns: [{ propertyName: 'id' }],
+            primaryColumns: [{ propertyName: "id" }],
           }),
         },
         transaction: jest.fn().mockImplementation((cb) => cb(mockRepository.manager)),
@@ -83,9 +83,9 @@ describe('AuthorService', () => {
     service = module.get<AuthorService>(AuthorService);
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(service).toBeDefined();
   });
 
   // Add more tests as needed
-}); 
+});

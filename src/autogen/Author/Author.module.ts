@@ -6,10 +6,10 @@
  */
 
 import { Module } from "@nestjs/common";
-import {Author} from './Author.entity'
+import { Author } from "./Author.entity";
 import { TypeOrmModule } from "@nestjs/typeorm";
-import {AuthorService} from "./Author.service";
-import {AuthorController} from "./Author.controller";
+import { AuthorService } from "./Author.service";
+import { AuthorController } from "./Author.controller";
 @Module({
   imports: [TypeOrmModule.forFeature([Author])],
   providers: [AuthorService],

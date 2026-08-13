@@ -5,89 +5,87 @@
  * changes will be overwritten on the next scaffold.
  */
 
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import {
-    IsString,
-    IsNumber,
-    IsBoolean,
-    IsOptional,
-    IsNotEmpty,
-    IsUUID,
-    IsDate,
-    IsArray,
-    IsEnum,
-    IsObject,
-    ValidateNested,
-} from 'class-validator';
-import { Type } from 'class-transformer';
+  IsString,
+  IsNumber,
+  IsBoolean,
+  IsOptional,
+  IsNotEmpty,
+  IsUUID,
+  IsDate,
+  IsArray,
+  IsEnum,
+  IsObject,
+  ValidateNested,
+} from "class-validator";
+import { Type } from "class-transformer";
 
-import * as enums from '../../enums';
+import * as enums from "../../enums";
 
 export class BookCreate {
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsString()
-    title?: string;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  title?: string;
 
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsString()
-    slug?: string;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  slug?: string;
 
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsEnum(enums.BookStatusEnum)
-    status?: enums.BookStatusEnum;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsEnum(enums.BookStatusEnum)
+  status?: enums.BookStatusEnum;
 
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsNumber()
-    authorId?: number;
-
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsNumber()
+  authorId?: number;
 }
 
 export class BookUpdate {
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsString()
-    title?: string;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  title?: string;
 
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsString()
-    slug?: string;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  slug?: string;
 
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsEnum(enums.BookStatusEnum)
-    status?: enums.BookStatusEnum;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsEnum(enums.BookStatusEnum)
+  status?: enums.BookStatusEnum;
 
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsNumber()
-    authorId?: number;
-
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsNumber()
+  authorId?: number;
 }
 
 export class Book {
-    @ApiProperty()
-    id: number;
+  @ApiProperty()
+  id: number;
 
-    @ApiPropertyOptional()
-    title?: string;
+  @ApiPropertyOptional()
+  title?: string;
 
-    @ApiPropertyOptional()
-    slug?: string;
+  @ApiPropertyOptional()
+  slug?: string;
 
-    @ApiPropertyOptional()
-    status?: enums.BookStatusEnum;
+  @ApiPropertyOptional()
+  status?: enums.BookStatusEnum;
 
-    @ApiPropertyOptional()
-    authorId?: number;
+  @ApiPropertyOptional()
+  authorId?: number;
 
-    @ApiProperty()
-    created_at: Date;
+  @ApiProperty()
+  created_at: Date;
 
-    @ApiProperty()
-    updated_at: Date;
+  @ApiProperty()
+  updated_at: Date;
 }

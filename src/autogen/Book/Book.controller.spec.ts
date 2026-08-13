@@ -5,11 +5,11 @@
  * changes will be overwritten on the next scaffold.
  */
 
-import { Test, TestingModule } from '@nestjs/testing';
-import {Book, BookCreate} from './dtos/Book.dto'
-import {BookController} from "./Book.controller";
-import {BookService} from "./Book.service";
-import { CrudRequest } from '@apso/crud';
+import { Test, TestingModule } from "@nestjs/testing";
+import { Book, BookCreate } from "./dtos/Book.dto";
+import { BookController } from "./Book.controller";
+import { BookService } from "./Book.service";
+import { CrudRequest } from "@apso/crud";
 
 const baseRequest: CrudRequest = {
   parsed: {
@@ -26,10 +26,10 @@ const baseRequest: CrudRequest = {
     page: 1,
     cache: undefined,
   },
-  options: {}
-}
+  options: {},
+};
 
-describe('BookController', () => {
+describe("BookController", () => {
   let controller: BookController;
   let spyService: BookService;
 
@@ -38,31 +38,31 @@ describe('BookController', () => {
       provide: BookService,
       useFactory: () => ({
         createOne: jest.fn(() => []),
-        getOne: jest.fn(() => { }),
-      })
-    }
+        getOne: jest.fn(() => {}),
+      }),
+    };
     const module: TestingModule = await Test.createTestingModule({
       controllers: [BookController],
-      providers: [BookService, ApiServiceProvider]
+      providers: [BookService, ApiServiceProvider],
     }).compile();
 
     controller = module.get<BookController>(BookController);
     spyService = module.get<BookService>(BookService);
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(controller).toBeDefined();
   });
 
-  it('should call BookController get method', () => {
-    const req: CrudRequest = { ...baseRequest }
+  it("should call BookController get method", () => {
+    const req: CrudRequest = { ...baseRequest };
     expect(controller.get(req)).not.toEqual(null);
     expect(spyService.getOne).toHaveBeenCalled();
   });
 
-  it('should call BookController create method', () => {
-    const req: CrudRequest = { ...baseRequest }
-    
+  it("should call BookController create method", () => {
+    const req: CrudRequest = { ...baseRequest };
+
     const dto = new Book();
     controller.create(req, dto);
     expect(controller.create(req, dto)).not.toEqual(null);
@@ -70,5 +70,4 @@ describe('BookController', () => {
   });
 
   // Add your tests here
-  });
-  
+});

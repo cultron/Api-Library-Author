@@ -7,17 +7,18 @@
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 
 import {
-    Column,
-    Entity,
-ManyToOne,    CreateDateColumn,
-    UpdateDateColumn,
-    PrimaryGeneratedColumn,
-    Generated,
-    JoinColumn,
-    JoinTable,
-    Index,
-    Unique,
-    PrimaryColumn
+  Column,
+  Entity,
+  ManyToOne,
+  CreateDateColumn,
+  UpdateDateColumn,
+  PrimaryGeneratedColumn,
+  Generated,
+  JoinColumn,
+  JoinTable,
+  Index,
+  Unique,
+  PrimaryColumn,
 } from "typeorm";
 import {
   IsOptional,
@@ -27,62 +28,56 @@ import {
   IsEmail,
   IsBoolean,
   ValidateNested,
-} from 'class-validator';
-import { Type } from 'class-transformer';
-import { CrudValidationGroups } from '@apso/crud';
-import * as enums from '../enums';
-import {Author} from '../Author/Author.entity';
+} from "class-validator";
+import { Type } from "class-transformer";
+import { CrudValidationGroups } from "@apso/crud";
+import * as enums from "../enums";
+import { Author } from "../Author/Author.entity";
 
 const { CREATE, UPDATE } = CrudValidationGroups;
 
-@Entity('book')
-@Index(["slug"], { unique: true } )
+@Entity("book")
+@Index(["slug"], { unique: true })
 @Index(["status"])
-@Unique( "unique_book_slug", ["slug"])
+@Unique("unique_book_slug", ["slug"])
 export class Book {
-    // Fields
-        @PrimaryGeneratedColumn()
-    id!: number;
-    
-    @CreateDateColumn()
-    created_at: Date;
+  // Fields
+  @PrimaryGeneratedColumn()
+  id!: number;
 
-    @UpdateDateColumn()
-    updated_at: Date;
+  @CreateDateColumn()
+  created_at: Date;
 
+  @UpdateDateColumn()
+  updated_at: Date;
 
+  @IsOptional({ groups: [UPDATE] })
+  @IsNotEmpty({ groups: [CREATE] })
+  @Column({ type: "varchar", length: 255, nullable: false })
+  title: string;
 
-@IsOptional({ groups: [UPDATE] })
-@IsNotEmpty({ groups: [CREATE] })
-@Column({ type: "varchar", length: 255, nullable: false  })
+  @IsOptional({ groups: [UPDATE] })
+  @IsNotEmpty({ groups: [CREATE] })
+  @Column({ type: "varchar", length: 255, nullable: false })
+  slug: string;
 
-title: string; 
-
-
-@IsOptional({ groups: [UPDATE] })
-@IsNotEmpty({ groups: [CREATE] })
-@Column({ type: "varchar", length: 255, nullable: false  })
-
-slug: string; 
-
-
-@Column({
-    type: 'enum',
+  @Column({
+    type: "enum",
     nullable: false,
     enum: enums.BookStatusEnum,
-    default: enums.BookStatusEnum.draft})
+    default: enums.BookStatusEnum.draft,
+  })
+  status!: enums.BookStatusEnum;
 
-status!: enums.BookStatusEnum;
+  // Associations
 
+  @ManyToOne(
+    () => Author,
+    (author) => author.books,
+  )
+  @JoinColumn({ name: "authorId" })
+  author: Author;
 
-// Associations    
-
-            
-                    @ManyToOne(() => Author)
-        @JoinColumn({ name: 'authorId' })
-        author: Author;
-
-                @Column({ type: "integer", })
-        authorId: number;
-        
-    }
+  @Column({ type: "integer" })
+  authorId: number;
+}

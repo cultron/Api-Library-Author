@@ -5,11 +5,11 @@
  * changes will be overwritten on the next scaffold.
  */
 
-import { Test, TestingModule } from '@nestjs/testing';
-import {Author, AuthorCreate} from './dtos/Author.dto'
-import {AuthorController} from "./Author.controller";
-import {AuthorService} from "./Author.service";
-import { CrudRequest } from '@apso/crud';
+import { Test, TestingModule } from "@nestjs/testing";
+import { Author, AuthorCreate } from "./dtos/Author.dto";
+import { AuthorController } from "./Author.controller";
+import { AuthorService } from "./Author.service";
+import { CrudRequest } from "@apso/crud";
 
 const baseRequest: CrudRequest = {
   parsed: {
@@ -26,10 +26,10 @@ const baseRequest: CrudRequest = {
     page: 1,
     cache: undefined,
   },
-  options: {}
-}
+  options: {},
+};
 
-describe('AuthorController', () => {
+describe("AuthorController", () => {
   let controller: AuthorController;
   let spyService: AuthorService;
 
@@ -38,31 +38,31 @@ describe('AuthorController', () => {
       provide: AuthorService,
       useFactory: () => ({
         createOne: jest.fn(() => []),
-        getOne: jest.fn(() => { }),
-      })
-    }
+        getOne: jest.fn(() => {}),
+      }),
+    };
     const module: TestingModule = await Test.createTestingModule({
       controllers: [AuthorController],
-      providers: [AuthorService, ApiServiceProvider]
+      providers: [AuthorService, ApiServiceProvider],
     }).compile();
 
     controller = module.get<AuthorController>(AuthorController);
     spyService = module.get<AuthorService>(AuthorService);
   });
 
-  it('should be defined', () => {
+  it("should be defined", () => {
     expect(controller).toBeDefined();
   });
 
-  it('should call AuthorController get method', () => {
-    const req: CrudRequest = { ...baseRequest }
+  it("should call AuthorController get method", () => {
+    const req: CrudRequest = { ...baseRequest };
     expect(controller.get(req)).not.toEqual(null);
     expect(spyService.getOne).toHaveBeenCalled();
   });
 
-  it('should call AuthorController create method', () => {
-    const req: CrudRequest = { ...baseRequest }
-    
+  it("should call AuthorController create method", () => {
+    const req: CrudRequest = { ...baseRequest };
+
     const dto = new Author();
     controller.create(req, dto);
     expect(controller.create(req, dto)).not.toEqual(null);
@@ -70,5 +70,4 @@ describe('AuthorController', () => {
   });
 
   // Add your tests here
-  });
-  
+});

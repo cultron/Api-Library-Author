@@ -5,75 +5,72 @@
  * changes will be overwritten on the next scaffold.
  */
 
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import {
-    IsString,
-    IsNumber,
-    IsBoolean,
-    IsOptional,
-    IsNotEmpty,
-    IsUUID,
-    IsDate,
-    IsArray,
-    IsEnum,
-    IsObject,
-    ValidateNested,
-} from 'class-validator';
-import { Type } from 'class-transformer';
-
+  IsString,
+  IsNumber,
+  IsBoolean,
+  IsOptional,
+  IsNotEmpty,
+  IsUUID,
+  IsDate,
+  IsArray,
+  IsEnum,
+  IsObject,
+  ValidateNested,
+} from "class-validator";
+import { Type } from "class-transformer";
 
 export class AuthorCreate {
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsString()
-    name?: string;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  name?: string;
 
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsNumber()
-    age?: number;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsNumber()
+  age?: number;
 
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsBoolean()
-    active?: boolean;
-
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsBoolean()
+  active?: boolean;
 }
 
 export class AuthorUpdate {
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsString()
-    name?: string;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  name?: string;
 
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsNumber()
-    age?: number;
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsNumber()
+  age?: number;
 
-    @ApiPropertyOptional()
-    @IsOptional()
-    @IsBoolean()
-    active?: boolean;
-
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsBoolean()
+  active?: boolean;
 }
 
 export class Author {
-    @ApiProperty()
-    id: number;
+  @ApiProperty()
+  id: number;
 
-    @ApiPropertyOptional()
-    name?: string;
+  @ApiPropertyOptional()
+  name?: string;
 
-    @ApiPropertyOptional()
-    age?: number;
+  @ApiPropertyOptional()
+  age?: number;
 
-    @ApiPropertyOptional()
-    active?: boolean;
+  @ApiPropertyOptional()
+  active?: boolean;
 
-    @ApiProperty()
-    created_at: Date;
+  @ApiProperty()
+  created_at: Date;
 
-    @ApiProperty()
-    updated_at: Date;
+  @ApiProperty()
+  updated_at: Date;
 }
